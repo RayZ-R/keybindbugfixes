@@ -18,6 +18,6 @@ public abstract class ToggleKeyMappingMixin {
             )
     )
     private InputConstants.Type skipKeyTypeCondition(InputConstants.Type original) {
-        return Config.FIX_SCREEN_STICKY_KEY_RESET.value ? InputConstants.Type.KEYSYM : original;
+        return Config.FIX_SCREEN_STICKY_KEY_RESET.value ? InputConstants.Type.KEYBOARD : original;
     }
 }

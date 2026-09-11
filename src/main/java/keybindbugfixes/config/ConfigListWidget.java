@@ -25,6 +25,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
 import net.minecraft.util.FormattedCharSequence;
 
+import java.net.URI;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Supplier;
@@ -231,7 +232,7 @@ public class ConfigListWidget extends ContainerObjectSelectionList<Entry> {
 
             if (this.option.link != null) {
                 Button.OnPress onPress = button -> {
-                    ConfirmLinkScreen.confirmLinkNow(ConfigListWidget.this.configScreen, this.option.link);
+                    ConfirmLinkScreen.confirmLinkNow(ConfigListWidget.this.configScreen, URI.create(this.option.link));
                 };
 
                 Button linkButton = SpriteIconButton.builder(LINK_LABEL, onPress, true)
