@@ -78,6 +78,7 @@ public class ConfigListWidget extends ContainerObjectSelectionList<Entry> {
 
         this.addCategoryEntry(BUGFIXES_LABEL);
         this.addOptionEntry(Config.FIX_PICK_KEY_DRAGGING);
+        this.addOptionEntry(Config.FIX_UNKNOWN_SCANCODE);
         this.addOptionEntry(Config.FIX_DISMOUNT_TOGGLE_SNEAK);
         this.addOptionEntry(Config.FIX_SCREEN_STICKY_KEY_RESET);
         this.addOptionEntry(Config.FIX_MODIFIER_STICKY_KEY);
