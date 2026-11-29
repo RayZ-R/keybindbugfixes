@@ -10,7 +10,6 @@ fixes keybind-related bugs, adds keybind-related tweaks, and adds new keybinds.
 ### Bug Fixes:
 
 - Fix pick key dragging in inventory [[MC-117771]](https://bugs.mojang.com/browse/MC-117771)
-- The "Not Bound" scancode can activate keybinds [[MC-311949]](https://bugs.mojang.com/browse/MC-311949)
 - Fix toggle sneak state on dismount [[MC-169163]](https://bugs.mojang.com/browse/MC-169163)
 - Fix toggle key resetting when viewing any screen [[MC-301281]](https://bugs.mojang.com/browse/MC-301281)
 - Fix toggle key state when used as a modifier

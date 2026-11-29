@@ -27,13 +27,6 @@ public class Config {
             117771
     );
 
-    public static final BooleanOption FIX_UNKNOWN_SCANCODE = new BooleanOption(
-            "bugfix.fix_unknown_scancode",
-            "fix_unknown_scancode",
-            true,
-            311949
-    );
-
     public static final BooleanOption FIX_DISMOUNT_TOGGLE_SNEAK = new BooleanOption(
             "bugfix.fix_dismount_toggle_sneak",
             "fix_dismount_toggle_sneak",

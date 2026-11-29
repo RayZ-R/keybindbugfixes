@@ -8,7 +8,6 @@
   "keybindbugfixes.config.category.tweaks": "Tweaks",
 
   "keybindbugfixes.config.bugfix.fix_pick_key_dragging": "Fix pick key dragging in inventory",
-  "keybindbugfixes.config.bugfix.fix_unknown_scancode": "The \"Not Bound\" scancode can activate keybinds",
   "keybindbugfixes.config.bugfix.fix_dismount_toggle_sneak": "Fix toggle sneak state on dismount",
   "keybindbugfixes.config.bugfix.fix_screen_sticky_key_reset": "Fix toggle key resetting when viewing any screen",
   "keybindbugfixes.config.bugfix.fix_modifier_sticky_key": "Fix toggle key state when used as a modifier",
@@ -18,7 +17,6 @@
   "keybindbugfixes.config.tweak.drop_when_holding_item": "Drop when holding an item",
 
   "keybindbugfixes.config.bugfix.fix_pick_key_dragging.description": "Pick block changed to a keyboard key doesn't fill inventory slots when dragged",
-  "keybindbugfixes.config.bugfix.fix_unknown_scancode.description": "Pressing a key with an unknown scancode triggers unbound keybinds",
   "keybindbugfixes.config.bugfix.fix_dismount_toggle_sneak.description": "Player starts sneaking when dismounting if \"Sneak\" is set to \"Toggle\" in accessibility settings",
   "keybindbugfixes.config.bugfix.fix_screen_sticky_key_reset.description": "Toggle key state resets when viewing any screen if the key is set to a mouse button",
   "keybindbugfixes.config.bugfix.fix_modifier_sticky_key.description": "Pressing Ctrl + Q / Ctrl + MMB / Ctrl + B toggles key bindings bound to Left Control",

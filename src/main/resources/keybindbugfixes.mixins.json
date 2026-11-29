@@ -27,8 +27,7 @@
     "fix_pick_key_dragging.KeyboardHandlerMixin",
     "fix_rebind_to_f3.KeyBindsScreenMixin",
     "fix_rebind_to_f3.controlling.NewKeyBindsScreenMixin",
-    "fix_screen_sticky_key_reset.ToggleKeyMappingMixin",
-    "fix_unknown_scancode.KeyMappingMixin"
+    "fix_screen_sticky_key_reset.ToggleKeyMappingMixin"
   ],
   "injectors": {
     "defaultRequire": 1
