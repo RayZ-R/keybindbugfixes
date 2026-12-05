@@ -76,7 +76,12 @@ public class ConfigScreen extends Screen {
             if (event.isEscape()) {
                 this.selectedKeyEntry.option.value = InputConstants.UNKNOWN;
             } else {
-                this.selectedKeyEntry.option.value = InputConstants.getKey(event);
+                InputConstants.Key key = InputConstants.getKey(event);
+                if (key.equals(InputConstants.UNKNOWN)) {
+                    return true;
+                }
+
+                this.selectedKeyEntry.option.value = key;
             }
 
             this.selectedKeyEntry = null;

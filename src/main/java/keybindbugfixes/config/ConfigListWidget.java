@@ -111,7 +111,7 @@ public class ConfigListWidget extends ContainerObjectSelectionList<Entry> {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             graphics.centeredText(
                     ConfigListWidget.this.minecraft.font,
                     this.label,
@@ -163,7 +163,7 @@ public class ConfigListWidget extends ContainerObjectSelectionList<Entry> {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             int labelWidth = this.getContentWidth() - BUTTONS_WIDTH - GAP_WIDTH;
 
             Font font = ConfigListWidget.this.minecraft.font;
@@ -178,7 +178,7 @@ public class ConfigListWidget extends ContainerObjectSelectionList<Entry> {
             int buttonX = this.getContentRight() - BUTTONS_WIDTH;
             for (Button button : this.buttons) {
                 button.setPosition(buttonX, this.getContentY());
-                button.extractRenderState(graphics, mouseX, mouseY, a);
+                button.extractRenderState(graphics);
                 buttonX += button.getWidth() + GAP_WIDTH;
             }
 

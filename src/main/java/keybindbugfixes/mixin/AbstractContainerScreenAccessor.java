@@ -1,8 +1,9 @@
 package keybindbugfixes.mixin;
 
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
@@ -11,28 +12,26 @@ import java.util.Set;
 
 @Mixin(AbstractContainerScreen.class)
 public interface AbstractContainerScreenAccessor {
-    @Accessor("hoveredSlot")
-    Slot getHoveredSlot();
-    @Accessor("quickCraftSlots")
-    Set<Slot> getQuickCraftSlots();
-    @Accessor("isQuickCrafting")
-    boolean isIsQuickCrafting();
-    @Accessor("quickCraftingType")
-    int getQuickCraftingType();
     @Accessor("quickCraftingButton")
     int getQuickCraftingButton();
+    @Accessor("quickCraftSlots")
+    Set<Slot> getQuickCraftSlots();
     @Accessor("skipNextRelease")
     boolean getSkipNextRelease();
 
-    @Accessor("isQuickCrafting")
-    void setIsQuickCrafting(boolean isQuickCrafting);
-    @Accessor("quickCraftingType")
-    void setQuickCraftingType(int quickCraftingType);
-    @Accessor("quickCraftingButton")
-    void setQuickCraftingButton(int quickCraftingButton);
     @Accessor("skipNextRelease")
     void setSkipNextRelease(boolean skipNextRelease);
 
-    @Invoker("slotClicked")
-    void invokeSlotClicked(Slot slot, int slotId, int buttonNum, ContainerInput containerInput);
+    @Invoker("getHoveredSlot")
+    SlotWidget invokeGetHoveredSlot();
+    @Invoker("isQuickCrafting")
+    boolean invokeIsQuickCrafting();
+    @Invoker("quickCraftToSlots")
+    void invokeQuickCraftToSlots();
+    @Invoker("setQuickCrafting")
+    void invokeSetQuickCrafting(boolean isQuickCrafting);
+    @Invoker("setupQuickCrafting")
+    void invokeSetupQuickCrafting(final boolean shouldBeCharitable, final boolean shouldBeGreedy, final boolean cloning, final int button);
+    @Invoker("tryPickUpItem")
+    void invokeTryPickUpItem(final @Nullable SlotWidget slotWidget, final int slotId, final int button, final boolean cloning, final boolean hasShiftDown);
 }

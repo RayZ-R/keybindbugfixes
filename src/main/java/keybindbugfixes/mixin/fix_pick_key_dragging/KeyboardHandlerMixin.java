@@ -8,12 +8,10 @@ import keybindbugfixes.KeybindBugFixes;
 import keybindbugfixes.config.Config;
 import keybindbugfixes.mixin.AbstractContainerScreenAccessor;
 import net.minecraft.client.KeyboardHandler;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerInput;
-import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -36,21 +34,19 @@ public abstract class KeyboardHandlerMixin {
                 && action == InputConstants.PRESS
                 && !processed) {
             AbstractContainerScreenAccessor accessor = (AbstractContainerScreenAccessor) containerScreen;
-            Slot slot = accessor.getHoveredSlot();
-            accessor.setSkipNextRelease(false);
+            SlotWidget hoveredSlotWidget = accessor.invokeGetHoveredSlot();
 
             if (KeybindBugFixes.minecraft.options.keyPickItem.matches(event)
                     && KeybindBugFixes.minecraft.player.hasInfiniteMaterials()
-                    && slot != null && slot.index != -1
-                    && !accessor.isIsQuickCrafting()) {
+                    && hoveredSlotWidget != null
+                    && !accessor.invokeIsQuickCrafting()) {
+
+                accessor.setSkipNextRelease(false);
+
                 if (containerScreen.getMenu().getCarried().isEmpty()) {
-                    accessor.invokeSlotClicked(slot, slot.index, 0, ContainerInput.CLONE);
-                    accessor.setSkipNextRelease(true);
+                    accessor.invokeTryPickUpItem(hoveredSlotWidget, hoveredSlotWidget.slot().index, -1, true, false);
                 } else {
-                    accessor.setIsQuickCrafting(true);
-                    accessor.setQuickCraftingButton(-1);
-                    accessor.getQuickCraftSlots().clear();
-                    accessor.setQuickCraftingType(2);
+                    accessor.invokeSetupQuickCrafting(false, false, true, -1);
                     KeybindBugFixes.draggingPickKey = true;
                 }
             }
@@ -74,8 +70,8 @@ public abstract class KeyboardHandlerMixin {
                 && Config.FIX_PICK_KEY_DRAGGING.value) {
             AbstractContainerScreenAccessor accessor = (AbstractContainerScreenAccessor) containerScreen;
 
-            if (accessor.isIsQuickCrafting() && accessor.getQuickCraftingButton() != -1) {
-                accessor.setIsQuickCrafting(false);
+            if (accessor.invokeIsQuickCrafting() && accessor.getQuickCraftingButton() != -1) {
+                accessor.invokeSetQuickCrafting(false);
                 accessor.getQuickCraftSlots().clear();
                 accessor.setSkipNextRelease(true);
                 return processed;
@@ -86,17 +82,11 @@ public abstract class KeyboardHandlerMixin {
                 return processed;
             }
 
-            if (accessor.isIsQuickCrafting() && !accessor.getQuickCraftSlots().isEmpty()) {
-                accessor.invokeSlotClicked(null, -999, AbstractContainerMenu.getQuickcraftMask(0, accessor.getQuickCraftingType()), ContainerInput.QUICK_CRAFT);
-
-                for (Slot dragSlot : accessor.getQuickCraftSlots()) {
-                    accessor.invokeSlotClicked(dragSlot, dragSlot.index, AbstractContainerMenu.getQuickcraftMask(1, accessor.getQuickCraftingType()), ContainerInput.QUICK_CRAFT);
-                }
-
-                accessor.invokeSlotClicked(null, -999, AbstractContainerMenu.getQuickcraftMask(2, accessor.getQuickCraftingType()), ContainerInput.QUICK_CRAFT);
+            if (accessor.invokeIsQuickCrafting() && !accessor.getQuickCraftSlots().isEmpty()) {
+                accessor.invokeQuickCraftToSlots();
             }
 
-            accessor.setIsQuickCrafting(false);
+            accessor.invokeSetQuickCrafting(false);
             KeybindBugFixes.draggingPickKey = false;
         }
 
